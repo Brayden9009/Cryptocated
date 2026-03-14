@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cryptocated — Master Crypto</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Clash+Display:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #080810;
+  --ink2: #0f0f1a;
+  --surface: #13131f;
+  --surface2: #1a1a2e;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --lime: #c8ff00;
+  --lime2: #a8d900;
+  --white: #f0f0f8;
+  --gray: #6b6b80;
+  --gray2: #9898b0;
+  --red: #ff4757;
+  --blue: #4a9eff;
+  --purple: #a78bfa;
+  --amber: #fbbf24;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--ink);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+.cursor{
+  width:8px;height:8px;
+  background:var(--lime);
+  border-radius:50%;
+  position:fixed;z-index:9999;
+  pointer-events:none;
+  transition:transform .1s;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:32px;height:32px;
+  border:1px solid rgba(200,255,0,0.4);
+  border-radius:50%;
+  position:fixed;z-index:9998;
+  pointer-events:none;
+  transition:all .12s ease;
+  mix-blend-mode:difference;
+}
+
+/* NOISE OVERLAY */
+body::after{
+  content:'';
+  position:fixed;inset:0;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  opacity:.4;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:64px;
+  background:rgba(8,8,16,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;letter-spacing:2px;
+  color:var(--lime);
+}
+
+.nav-center{
+  display:flex;gap:40px;
+}
+.nav-center a{
+  color:var(--gray2);text-decoration:none;
+  font-size:.82rem;font-weight:500;letter-spacing:.5px;
+  transition:color .2s;
+}
+.nav-center a:hover{color:var(--white);}
+
+.nav-pill{
+  background:var(--lime);color:#000;
+  padding:8px 20px;border-radius:100px;
+  font-size:.8rem;font-weight:600;
+  text-decoration:none;letter-spacing:.3px;
+  transition:.2s;
+}
+.nav-pill:hover{background:var(--lime2);transform:scale(1.03);}
+
+/* HERO */
+.hero{
+  position:relative;z-index:2;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:120px 48px 80px;
+  overflow:hidden;
+}
+
+.hero-bg-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(120px);
+  pointer-events:none;
+}
+.orb1{
+  width:500px;height:500px;
+  background:radial-gradient(circle, rgba(200,255,0,0.08) 0%, transparent 70%);
+  top:-100px;right:-100px;
+}
+.orb2{
+  width:400px;height:400px;
+  background:radial-gradient(circle, rgba(74,158,255,0.06) 0%, transparent 70%);
+  bottom:0;left:-80px;
+}
+
+.hero-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:28px;
+  animation:fadeUp .8s ease both;
+}
+.eyebrow-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--lime);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.eyebrow-text{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.72rem;letter-spacing:2px;
+  color:var(--gray2);text-transform:uppercase;
+}
+
+.hero-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4.5rem,11vw,11rem);
+  line-height:.92;letter-spacing:-1px;
+  margin-bottom:32px;
+  animation:fadeUp .8s .1s ease both;
+}
+
+.hero-h1 .stroke{
+  -webkit-text-stroke:1px rgba(255,255,255,0.25);
+  color:transparent;
+}
+.hero-h1 .fill{color:var(--white);}
+.hero-h1 .accent{color:var(--lime);}
+
+.hero-sub{
+  max-width:480px;
+  font-size:1rem;line-height:1.75;
+  color:var(--gray2);
+  margin-bottom:48px;
+  animation:fadeUp .8s .2s ease both;
+  font-weight:300;
+}
+
+.hero-actions{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp .8s .3s ease both;
+}
+
+.btn-lime{
+  background:var(--lime);color:#000;
+  padding:14px 32px;border-radius:100px;
+  font-weight:600;font-size:.9rem;
+  text-decoration:none;border:none;cursor:none;
+  transition:.2s;letter-spacing:.2px;
+}
+.btn-lime:hover{background:var(--lime2);transform:translateY(-2px);}
+
+.btn-ghost{
+  background:transparent;color:var(--white);
+  padding:14px 32px;border-radius:100px;
+  font-weight:500;font-size:.9rem;
+  text-decoration:none;border:1px solid var(--border2);cursor:none;
+  transition:.2s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.04);}
+
+.hero-ticker{
+  position:absolute;bottom:48px;left:0;right:0;
+  display:flex;gap:0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+  animation:fadeUp .8s .5s ease both;
+}
+.ticker-track{
+  display:flex;gap:0;
+  animation:ticker 20s linear infinite;
+  white-space:nowrap;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.ticker-item{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 32px;
+  border-right:1px solid var(--border);
+  font-family:'IBM Plex Mono',monospace;font-size:.75rem;
+}
+.ticker-name{color:var(--gray);}
+.ticker-val{color:var(--white);font-weight:500;}
+.ticker-up{color:var(--lime);}
+.ticker-down{color:var(--red);}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:none;}
+}
+
+/* DIVIDER */
+.section-divider{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:64px 48px 40px;
+  border-top:1px solid var(--border);
+}
+.divider-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.68rem;letter-spacing:3px;color:var(--gray);text-transform:uppercase;
+}
+.divider-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:5rem;color:rgba(255,255,255,0.04);
+  line-height:1;
+}
+
+/* GAMES SECTION */
+.games-section{
+  position:relative;z-index:2;
+  padding:0 48px 100px;
+}
+
+.games-header{
+  margin-bottom:48px;
+}
+
+.section-heading{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  line-height:1;letter-spacing:.5px;
+  margin-bottom:12px;
+}
+
+.section-sub{
+  color:var(--gray2);font-size:.92rem;
+  font-weight:300;line-height:1.6;
+  max-width:400px;
+}
+
+/* GAME GRID */
+.game-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.game-tile{
+  background:var(--ink);
+  padding:32px;
+  cursor:none;
+  transition:background .25s;
+  position:relative;
+  overflow:hidden;
+}
+.game-tile::before{
+  content:'';position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 0%, rgba(200,255,0,0.06) 0%, transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.game-tile:hover{background:var(--surface);}
+.game-tile:hover::before{opacity:1;}
+
+.tile-number{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.65rem;letter-spacing:2px;color:var(--gray);
+  margin-bottom:20px;
+}
+
+.tile-icon{
+  width:44px;height:44px;
+  background:var(--surface2);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:20px;
+  border:1px solid var(--border2);
+  transition:.2s;
+}
+.game-tile:hover .tile-icon{
+  border-color:var(--lime);
+  box-shadow:0 0 20px rgba(200,255,0,0.15);
+}
+
+.tile-tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.62rem;letter-spacing:1.5px;
+  color:var(--lime);text-transform:uppercase;
+  margin-bottom:8px;
+}
+
+.tile-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.6rem;letter-spacing:.5px;
+  margin-bottom:8px;line-height:1;
+}
+
+.tile-desc{
+  font-size:.83rem;color:var(--gray2);
+  line-height:1.65;font-weight:300;
+  margin-bottom:24px;
+}
+
+.tile-footer{
+  display:flex;align-items:center;justify-content:space-between;
+}
+
+.tile-difficulty{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.65rem;color:var(--gray);
+}
+
+.tile-arrow{
+  width:32px;height:32px;
+  background:transparent;border:1px solid var(--border2);
+  border-radius:50%;display:flex;align-items:center;
+  justify-content:center;color:var(--gray2);font-size:.9rem;
+  transition:.2s;cursor:none;
+}
+.game-tile:hover .tile-arrow{
+  background:var(--lime);border-color:var(--lime);color:#000;
+  transform:rotate(-45deg);
+}
+
+/* KNOWLEDGE SECTION */
+.knowledge-section{
+  position:relative;z-index:2;
+  padding:0 48px 100px;
+}
+
+.knowledge-grid{
+  display:grid;grid-template-columns:280px 1fr;
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:16px;overflow:hidden;
+  min-height:480px;
+}
+
+.knowledge-nav{
+  background:var(--surface);
+  padding:8px;
+  display:flex;flex-direction:column;gap:2px;
+}
+
+.k-tab{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;border-radius:8px;
+  cursor:none;transition:.2s;
+  border:none;background:transparent;color:var(--gray2);
+  font-size:.85rem;font-family:'DM Sans',sans-serif;
+  text-align:left;width:100%;
+}
+.k-tab:hover{background:var(--surface2);color:var(--white);}
+.k-tab.active{background:rgba(200,255,0,0.08);color:var(--lime);}
+.k-tab .k-icon{font-size:1rem;width:20px;text-align:center;}
+.k-tab .k-label{font-weight:500;}
+.k-tab .k-badge{
+  margin-left:auto;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.6rem;background:var(--surface2);
+  padding:2px 8px;border-radius:4px;color:var(--gray);
+}
+.k-tab.active .k-badge{background:rgba(200,255,0,0.1);color:var(--lime);}
+
+.knowledge-content{
+  background:var(--ink);padding:40px;overflow-y:auto;
+}
+
+.k-panel{display:none;}
+.k-panel.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+.k-panel h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.2rem;letter-spacing:.5px;margin-bottom:6px;
+}
+.k-panel .k-subtitle{
+  font-size:.82rem;color:var(--lime);
+  font-family:'IBM Plex Mono',monospace;
+  letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:24px;
+}
+.k-panel p{
+  color:var(--gray2);line-height:1.85;font-weight:300;
+  font-size:.93rem;margin-bottom:18px;
+}
+.k-panel p strong{color:var(--white);font-weight:500;}
+
+.k-callout{
+  border-left:2px solid var(--lime);
+  padding:16px 20px;margin:20px 0;
+  background:rgba(200,255,0,0.04);border-radius:0 8px 8px 0;
+}
+.k-callout .callout-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.65rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--lime);margin-bottom:6px;
+}
+.k-callout p{
+  font-size:.87rem;margin:0;color:var(--gray2);
+}
+
+.k-tags{
+  display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;
+}
+.k-tag{
+  background:var(--surface2);border:1px solid var(--border2);
+  padding:5px 12px;border-radius:6px;
+  font-family:'IBM Plex Mono',monospace;font-size:.7rem;
+  color:var(--gray2);
+}
+
+/* MODALS */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:800;
+  background:rgba(8,8,16,0.85);
+  backdrop-filter:blur(16px);
+  align-items:center;justify-content:center;
+  padding:24px;
+}
+.modal-overlay.open{display:flex;}
+
+.modal{
+  background:var(--surface);
+  border:1px solid var(--border2);border-radius:20px;
+  width:100%;max-width:680px;max-height:88vh;
+  overflow-y:auto;position:relative;
+  animation:modalIn .3s cubic-bezier(.16,1,.3,1);
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(32px) scale(.96);}
+  to{opacity:1;transform:none;}
+}
+
+.modal-top{
+  padding:32px 32px 24px;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;
+  background:var(--surface);z-index:10;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+}
+.modal-top-left .m-tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.62rem;letter-spacing:2px;color:var(--lime);
+  text-transform:uppercase;margin-bottom:8px;
+}
+.modal-top-left h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;letter-spacing:.5px;line-height:1;
+}
+.modal-close{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--surface2);border:1px solid var(--border2);
+  color:var(--gray2);cursor:none;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:.2s;flex-shrink:0;margin-top:4px;
+}
+.modal-close:hover{background:var(--border2);color:var(--white);}
+
+.modal-body{padding:32px;}
+
+/* GAME COMMON */
+.game-info-box{
+  background:rgba(200,255,0,0.04);
+  border:1px solid rgba(200,255,0,0.12);
+  border-radius:10px;padding:16px 20px;margin-top:20px;
+  font-size:.83rem;color:var(--gray2);line-height:1.7;font-weight:300;
+}
+.game-info-box strong{color:var(--lime);font-weight:500;}
+
+.game-feedback{
+  padding:14px 18px;border-radius:10px;margin-top:14px;
+  font-family:'IBM Plex Mono',monospace;font-size:.82rem;
+  display:none;line-height:1.5;
+}
+.game-feedback.ok{
+  background:rgba(200,255,0,0.07);border:1px solid rgba(200,255,0,0.2);
+  color:var(--lime);display:block;
+}
+.game-feedback.err{
+  background:rgba(255,71,87,0.07);border:1px solid rgba(255,71,87,0.2);
+  color:var(--red);display:block;
+}
+
+/* BUTTONS */
+.g-btn{
+  padding:12px 24px;border-radius:100px;
+  font-weight:600;font-size:.85rem;cursor:none;
+  border:none;transition:.2s;letter-spacing:.2px;
+}
+.g-btn-lime{background:var(--lime);color:#000;}
+.g-btn-lime:hover{background:var(--lime2);}
+.g-btn-ghost{
+  background:transparent;color:var(--white);
+  border:1px solid var(--border2);
+}
+.g-btn-ghost:hover{background:rgba(255,255,255,0.05);border-color:var(--border2);}
+.g-btn-red{background:var(--red);color:#fff;}
+.g-btn-blue{background:var(--blue);color:#000;}
+
+/* QUIZ */
+.quiz-q{font-size:1.05rem;font-weight:500;line-height:1.6;margin-bottom:20px;color:var(--white);}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.q-opt{
+  background:var(--ink);border:1px solid var(--border2);
+  border-radius:10px;padding:14px 18px;cursor:none;
+  font-size:.87rem;color:var(--white);text-align:left;
+  transition:.18s;line-height:1.5;
+}
+.q-opt:hover{border-color:rgba(200,255,0,0.3);background:rgba(200,255,0,0.03);}
+.q-opt.correct{border-color:var(--lime);background:rgba(200,255,0,0.06);color:var(--lime);}
+.q-opt.wrong{border-color:var(--red);background:rgba(255,71,87,0.06);color:var(--red);}
+
+.quiz-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.quiz-prog-bar{
+  height:3px;background:var(--surface2);border-radius:2px;
+  margin-bottom:24px;overflow:hidden;
+}
+.quiz-prog-fill{
+  height:100%;background:var(--lime);border-radius:2px;
+  transition:width .4s ease;
+}
+.quiz-score-badge{
+  font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--gray2);
+}
+
+/* CHAIN GAME */
+.chain-pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.chain-dropzone{
+  min-height:80px;
+  border:1px dashed var(--border2);border-radius:10px;
+  padding:14px;display:flex;flex-wrap:wrap;
+  gap:8px;align-items:center;margin-bottom:16px;
+  transition:border-color .2s;
+  background:var(--ink);
+}
+.chain-dropzone.hovering{border-color:var(--lime);}
+
+.chain-block{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:8px;padding:10px 14px;cursor:none;
+  font-family:'IBM Plex Mono',monospace;font-size:.72rem;
+  transition:.15s;user-select:none;
+}
+.chain-block:hover{border-color:rgba(200,255,0,0.3);}
+.chain-block.placed{border-color:rgba(200,255,0,0.4);}
+.chain-block .b-hash{color:var(--gray);font-size:.6rem;margin-top:3px;}
+
+.chain-arrow{color:var(--gray);font-size:.9rem;}
+
+/* TRADER */
+.trader-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;margin-bottom:16px;
+}
+.t-stat{background:var(--ink);padding:16px;text-align:center;}
+.t-stat-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;
+  letter-spacing:1.5px;color:var(--gray);text-transform:uppercase;margin-bottom:4px;}
+.t-stat-val{font-size:1rem;font-weight:600;font-family:'IBM Plex Mono',monospace;}
+
+.price-area{
+  background:var(--ink);border:1px solid var(--border);
+  border-radius:10px;padding:20px;margin-bottom:16px;
+}
+.price-chart{display:flex;gap:3px;align-items:flex-end;height:72px;margin-bottom:12px;}
+.p-bar{flex:1;border-radius:2px 2px 0 0;min-height:3px;transition:height .25s;}
+
+.price-row{display:flex;align-items:baseline;gap:10px;}
+.price-big{font-size:1.6rem;font-weight:600;font-family:'IBM Plex Mono',monospace;}
+.price-chg{font-size:.8rem;font-family:'IBM Plex Mono',monospace;}
+.up{color:var(--lime);}
+.dn{color:var(--red);}
+
+.trade-row{display:flex;gap:10px;margin-bottom:12px;}
+.trade-log-box{
+  background:var(--ink);border:1px solid var(--border);
+  border-radius:10px;padding:14px;max-height:100px;overflow-y:auto;
+  font-family:'IBM Plex Mono',monospace;font-size:.7rem;
+}
+.log-line{padding:2px 0;border-bottom:1px solid rgba(255,255,255,0.03);}
+.log-buy{color:var(--lime);}
+.log-sell{color:var(--red);}
+.log-hold{color:var(--gray);}
+
+/* MINER */
+.miner-display{
+  background:var(--ink);border:1px solid var(--border);
+  border-radius:10px;padding:24px;margin-bottom:14px;text-align:center;
+}
+.miner-nonce{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:2rem;font-weight:500;color:var(--lime);margin:8px 0;
+}
+.miner-hash{
+  font-family:'IBM Plex Mono',monospace;font-size:.7rem;
+  color:var(--gray2);word-break:break-all;margin-top:8px;
+  min-height:2.5em;line-height:1.6;
+}
+.miner-hash .h-zeros{color:var(--lime);}
+.miner-hash .h-rest{color:var(--gray);}
+
+.diff-row{display:flex;gap:8px;margin-bottom:14px;}
+.d-btn{
+  flex:1;padding:10px;border-radius:8px;
+  background:var(--ink);border:1px solid var(--border2);
+  color:var(--gray2);cursor:none;font-family:'IBM Plex Mono',monospace;
+  font-size:.75rem;transition:.15s;
+}
+.d-btn:hover{border-color:rgba(200,255,0,0.3);color:var(--white);}
+.d-btn.active{border-color:var(--lime);color:var(--lime);background:rgba(200,255,0,0.05);}
+
+.miner-prog{
+  height:3px;background:var(--surface2);border-radius:2px;
+  margin-bottom:14px;overflow:hidden;
+}
+.miner-prog-fill{
+  height:100%;background:linear-gradient(90deg,var(--lime),var(--blue));
+  border-radius:2px;width:0%;transition:width .05s;
+}
+
+.blocks-counter{
+  display:flex;align-items:baseline;gap:8px;justify-content:center;
+  margin-top:12px;
+}
+.bc-num{
+  font-family:'IBM Plex Mono',monospace;font-size:2rem;
+  font-weight:500;color:var(--lime);
+}
+.bc-label{font-size:.75rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+
+/* DEFI */
+.defi-pool-visual{
+  background:var(--ink);border:1px solid var(--border);
+  border-radius:10px;padding:20px;margin-bottom:16px;
+}
+.pool-chart{display:flex;gap:12px;align-items:flex-end;height:90px;margin-bottom:14px;}
+.pool-col{flex:1;text-align:center;}
+.pool-fill{border-radius:4px 4px 0 0;min-height:4px;transition:height .3s;}
+.pool-lbl{font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--gray);margin-top:6px;}
+
+.apy-row{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(200,255,0,0.05);border:1px solid rgba(200,255,0,0.1);
+  border-radius:8px;padding:14px 18px;
+}
+.apy-label{font-family:'IBM Plex Mono',monospace;font-size:.7rem;
+  color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+.apy-val{font-family:'IBM Plex Mono',monospace;font-size:1.4rem;color:var(--lime);font-weight:500;}
+
+.slider-group{display:flex;flex-direction:column;gap:12px;margin-bottom:16px;}
+.sl-row{display:flex;align-items:center;gap:14px;}
+.sl-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;
+  color:var(--gray);min-width:50px;text-transform:uppercase;}
+.sl-row input[type=range]{flex:1;accent-color:var(--lime);height:3px;}
+.sl-val{font-family:'IBM Plex Mono',monospace;font-size:.75rem;
+  color:var(--white);min-width:90px;text-align:right;}
+
+/* NFT */
+.nft-hdr{
+  display:flex;gap:24px;justify-content:center;
+  margin-bottom:16px;
+}
+.nft-hdr-stat{text-align:center;}
+.nft-hdr-num{font-family:'IBM Plex Mono',monospace;font-size:1.4rem;color:var(--lime);}
+.nft-hdr-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;
+  color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+
+.nft-board{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;
+}
+.nft-cell{
+  aspect-ratio:1;border-radius:10px;
+  background:var(--ink);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;cursor:none;transition:.2s;position:relative;
+}
+.nft-cell.hidden::after{content:'?';color:var(--gray);font-size:1.1rem;font-family:'IBM Plex Mono',monospace;}
+.nft-cell.hidden .nft-emoji{display:none;}
+.nft-cell:hover:not(.matched){border-color:rgba(200,255,0,0.3);transform:scale(1.04);}
+.nft-cell.flipped{border-color:var(--amber);}
+.nft-cell.matched{border-color:var(--lime);background:rgba(200,255,0,0.06);}
+
+/* ZKEVM GAME */
+.zk-proof-area{
+  background:var(--ink);border:1px solid var(--border);
+  border-radius:10px;padding:20px;margin-bottom:14px;
+}
+.zk-step{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.zk-step:last-child{border-bottom:none;}
+.zk-num{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--surface2);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:.72rem;
+  color:var(--gray);flex-shrink:0;margin-top:2px;
+}
+.zk-num.done{background:rgba(200,255,0,0.1);border-color:var(--lime);color:var(--lime);}
+.zk-info h4{font-size:.88rem;font-weight:600;margin-bottom:4px;}
+.zk-info p{font-size:.8rem;color:var(--gray2);line-height:1.5;font-weight:300;}
+.zk-input{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:8px;padding:8px 12px;margin-top:8px;
+  font-family:'IBM Plex Mono',monospace;font-size:.8rem;
+  color:var(--white);width:100%;outline:none;
+  transition:border-color .2s;
+}
+.zk-input:focus{border-color:rgba(200,255,0,0.4);}
+
+/* FOOTER */
+footer{
+  position:relative;z-index:2;
+  border-top:1px solid var(--border);
+  padding:48px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;
+}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;
+  letter-spacing:2px;color:var(--lime);}
+.footer-text{font-size:.8rem;color:var(--gray);font-weight:300;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .nav-center{display:none;}
+  .hero{padding:100px 20px 120px;}
+  .section-divider,.games-section,.knowledge-section{padding-left:20px;padding-right:20px;}
+  .game-grid{grid-template-columns:1fr;}
+  .knowledge-grid{grid-template-columns:1fr;}
+  .knowledge-nav{flex-direction:row;flex-wrap:wrap;overflow-x:auto;}
+  .k-tab .k-badge{display:none;}
+  footer{padding:32px 20px;flex-direction:column;align-items:flex-start;}
+  .trader-stats{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CRYPTOCATED</div>
+  <div class="nav-center">
+    <a href="#games">Games</a>
+    <a href="#knowledge">Concepts</a>
+    <a href="#advanced">Advanced</a>
+  </div>
+  <a href="#games" class="nav-pill">Start Learning →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-orb orb1"></div>
+  <div class="hero-bg-orb orb2"></div>
+
+  <div class="hero-eyebrow">
+    <div class="eyebrow-dot"></div>
+    <span class="eyebrow-text">Interactive Crypto Education Platform</span>
+  </div>
+
+  <h1 class="hero-h1">
+    <span class="fill">CRYPTO</span><br>
+    <span class="stroke">IS</span> <span class="accent">LEARNED</span><br>
+    <span class="fill">BY DOING</span>
+  </h1>
+
+  <p class="hero-sub">
+    Master blockchain fundamentals, DeFi mechanics, ZK proofs, MEV, and advanced cryptographic concepts — through hands-on interactive games. No jargon lectures. Real intuition.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#games" class="btn-lime">Explore Games</a>
+    <a href="#knowledge" class="btn-ghost">Read the Concepts →</a>
+  </div>
+
+  <div class="hero-ticker">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+</section>
+
+<!-- SECTION DIVIDER -->
+<div class="section-divider" id="games">
+  <div>
+    <div class="divider-label">// 01 — Interactive Games</div>
+  </div>
+  <div class="divider-num">01</div>
+</div>
+
+<!-- GAMES -->
+<section class="games-section">
+  <div class="games-header">
+    <h2 class="section-heading">PLAY TO UNDERSTAND</h2>
+    <p class="section-sub">Each game isolates one concept and forces you to engage with it mechanically — not just conceptually.</p>
+  </div>
+
+  <div class="game-grid">
+
+    <div class="game-tile" onclick="openGame('blockchain')">
+      <div class="tile-number">// GAME 01</div>
+      <div class="tile-icon">🔗</div>
+      <div class="tile-tag">Blockchain</div>
+      <div class="tile-title">CHAIN BUILDER</div>
+      <div class="tile-desc">Link transaction blocks in the correct order using cryptographic hashes. Understand why tampering with any block invalidates the entire chain.</div>
+      <div class="tile-footer">
+        <span class="tile-difficulty">Beginner · 3 min</span>
+        <div class="tile-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="game-tile" onclick="openGame('wallet')">
+      <div class="tile-number">// GAME 02</div>
+      <div class="tile-icon">🔑</div>
+      <div class="tile-tag">Keys & Wallets</div>
+      <div class="tile-title">KEY MASTER</div>
+      <div class="tile-desc">Navigate 10 rapid-fire questions on public/private keys, seed phrases, custodial vs non-custodial, hardware wallets, and derivation paths.</div>
+      <div class="tile-footer">
+        <span class="tile-difficulty">Beginner → Intermediate · 5 min</span>
+        <div class="tile-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="game-tile" onclick="openGame('trading')">
+      <div class="tile-number">// GAME 03</div>
+      <div class="tile-icon">📈</div>
+      <div class="tile-tag">Trading & Markets</div>
+      <div class="tile-title">VOLATILE MARKET</div>
+      <div class="tile-desc">Trade simulated BTC in real-time. Experience panic selling, FOMO, order books, and understand why most retail traders underperform.</div>
+      <div class="tile-footer">
+        <span class="tile-difficulty">Intermediate · 5 min</span>
+        <div class="tile-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="game-tile" onclick="openGame('mining')">
+      <div class="tile-number">// GAME 04</div>
+      <div class="tile-icon">⛏️</div>
+      <div class="tile-tag">Proof of Work</div>
+      <div class="tile-title">HASH MINER</div>
+      <div class="tile-desc">Experience Proof-of-Work by iterating nonces until you find a valid hash. Feel exponentially how difficulty scales with each leading zero.</div>
+      <div class="tile-footer">
+        <span class="tile-difficulty">Intermediate · 4 min</span>
+        <div class="tile-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="game-tile" onclick="openGame('defi')">
+      <div class="tile-number">// GAME 05</div>
+      <div class="tile-icon">💧</div>
+      <div class="tile-tag">DeFi / AMM</div>
+      <div class="tile-title">LIQUIDITY POOL</div>
+      <div class="tile-desc">Provision liquidity to an ETH/USDC AMM pool. Observe how the constant product formula (x×y=k) determines price and how impermanent loss works.</div>
+      <div class="tile-footer">
+        <span class="tile-difficulty">Advanced · 6 min</span>
+        <div class="tile-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="game-tile" onclick="openGame('zk')">
+      <div class="tile-number">// GAME 06</div>
+      <div class="tile-icon">🔮</div>
+      <div class="tile-tag">Zero-Knowledge Proofs</div>
+      <div class="tile-title">ZK PROVER</div>
+      <div class="tile-desc">Simulate a ZK proof: prove you know a secret number without revealing it. Walk through the commit → challenge → response protocol interactively.</div>
+      <div class="tile-footer">
+        <span class="tile-difficulty">Advanced · 6 min</span>
+        <div class="tile-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="game-tile" onclick="openGame('nft')">
+      <div class="tile-number">// GAME 07</div>
+      <div class="tile-icon">🎨</div>
+      <div class="tile-tag">NFTs & Ownership</div>
+      <div class="tile-title">NFT MEMORY</div>
+      <div class="tile-desc">Match NFT pairs while learning about on-chain metadata, royalty mechanics, IPFS storage, and what "ownership" actually means on a blockchain.</div>
+      <div class="tile-footer">
+        <span class="tile-difficulty">Beginner · 3 min</span>
+        <div class="tile-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="game-tile" onclick="openGame('mev')">
+      <div class="tile-number">// GAME 08</div>
+      <div class="tile-icon">⚡</div>
+      <div class="tile-tag">MEV / Mempool</div>
+      <div class="tile-title">MEMPOOL SNIPER</div>
+      <div class="tile-desc">You are a validator. Choose which pending transactions to include, front-run, or sandwich. Experience MEV extraction and why it's controversial.</div>
+      <div class="tile-footer">
+        <span class="tile-difficulty">Expert · 7 min</span>
+        <div class="tile-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="game-tile" onclick="openGame('consensus')">
+      <div class="tile-number">// GAME 09</div>
+      <div class="tile-icon">🗳️</div>
+      <div class="tile-tag">Consensus</div>
+      <div class="tile-title">VALIDATOR VOTE</div>
+      <div class="tile-desc">Participate in a simulated Proof-of-Stake consensus round. Vote on blocks, observe slashing conditions, and understand finality vs probabilistic safety.</div>
+      <div class="tile-footer">
+        <span class="tile-difficulty">Advanced · 5 min</span>
+        <div class="tile-arrow">→</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KNOWLEDGE SECTION DIVIDER -->
+<div class="section-divider" id="knowledge">
+  <div><div class="divider-label">// 02 — Concept Library</div></div>
+  <div class="divider-num">02</div>
+</div>
+
+<section class="knowledge-section">
+  <div class="games-header">
+    <h2 class="section-heading">THE DEEP CONCEPTS</h2>
+    <p class="section-sub">From genesis blocks to recursive ZK proofs — every concept explained with precision.</p>
+  </div>
+
+  <div class="knowledge-grid">
+    <div class="knowledge-nav">
+      <button class="k-tab active" onclick="showPanel('blockchain-basics')">
+        <span class="k-icon">🔗</span><span class="k-label">Blockchain</span><span class="k-badge">Basics</span>
+      </button>
+      <button class="k-tab" onclick="showPanel('cryptography')">
+        <span class="k-icon">🔐</span><span class="k-label">Cryptography</span><span class="k-badge">Core</span>
+      </button>
+      <button class="k-tab" onclick="showPanel('consensus-mech')">
+        <span class="k-icon">⚡</span><span class="k-label">Consensus</span><span class="k-badge">Core</span>
+      </button>
+      <button class="k-tab" onclick="showPanel('defi-deep')">
+        <span class="k-icon">🏦</span><span class="k-label">DeFi Mechanics</span><span class="k-badge">Advanced</span>
+      </button>
+      <button class="k-tab" onclick="showPanel('zk-proofs')">
+        <span class="k-icon">🔮</span><span class="k-label">ZK Proofs</span><span class="k-badge">Expert</span>
+      </button>
+      <button class="k-tab" onclick="showPanel('mev')">
+        <span class="k-icon">⚡</span><span class="k-label">MEV & Mempool</span><span class="k-badge">Expert</span>
+      </button>
+      <button class="k-tab" onclick="showPanel('layer2')">
+        <span class="k-icon">🌐</span><span class="k-label">Layer 2 Scaling</span><span class="k-badge">Advanced</span>
+      </button>
+      <button class="k-tab" onclick="showPanel('tokenomics')">
+        <span class="k-icon">📊</span><span class="k-label">Tokenomics</span><span class="k-badge">Advanced</span>
+      </button>
+      <button class="k-tab" onclick="showPanel('bridges')">
+        <span class="k-icon">🌉</span><span class="k-label">Bridges & Interop</span><span class="k-badge">Advanced</span>
+      </button>
+      <button class="k-tab" onclick="showPanel('oracles')">
+        <span class="k-icon">🔭</span><span class="k-label">Oracles</span><span class="k-badge">Core</span>
+      </button>
+    </div>
+
+    <div class="knowledge-content">
+
+      <div class="k-panel active" id="panel-blockchain-basics">
+        <div class="k-subtitle">// Foundations</div>
+        <h2>Blockchain Architecture</h2>
+        <p>A blockchain is a <strong>Merkle-tree-backed append-only log</strong> replicated across a peer-to-peer network. Each block contains: a block header (with prev hash, Merkle root, timestamp, nonce), a list of transactions, and a cryptographic link to its parent.</p>
+        <p>The <strong>Merkle root</strong> is constructed by hashing transaction pairs recursively until one root hash represents the entire set. This allows SPV (Simplified Payment Verification) — you can prove a transaction was included without downloading the whole chain.</p>
+        <div class="k-callout">
+          <div class="callout-label">// Key Insight</div>
+          <p>Bitcoin's UTXO model tracks unspent outputs, not account balances. Every transaction consumes outputs and creates new ones. This enables parallel validation and improves privacy compared to Ethereum's account model.</p>
+        </div>
+        <p>The <strong>genesis block</strong> (block 0) is hardcoded — it has no parent. Satoshi embedded a newspaper headline in it: proof it wasn't pre-mined. This also anchors the chain's timeline to the real world.</p>
+        <div class="k-tags">
+          <span class="k-tag">Merkle Tree</span><span class="k-tag">UTXO</span><span class="k-tag">SPV</span>
+          <span class="k-tag">Block Header</span><span class="k-tag">Genesis Block</span>
+        </div>
+      </div>
+
+      <div class="k-panel" id="panel-cryptography">
+        <div class="k-subtitle">// Core Technology</div>
+        <h2>Cryptographic Primitives</h2>
+        <p>Bitcoin uses <strong>secp256k1 elliptic curve cryptography</strong>. A private key is a random 256-bit integer. The public key is derived by multiplying the private key by the generator point G on the curve. This operation is computationally irreversible — the "discrete logarithm problem."</p>
+        <p><strong>ECDSA signatures</strong> work by: creating a random nonce k, computing point R = k×G, then using your private key + message hash to compute s. Anyone with your public key can verify (R, s) is valid without ever seeing your private key. Critically, if you reuse k, your private key is exposed.</p>
+        <div class="k-callout">
+          <div class="callout-label">// Critical Vulnerability</div>
+          <p>PlayStation 3 was hacked because Sony used a static k value in their ECDSA implementation. This same issue could compromise any crypto wallet that reuses nonces.</p>
+        </div>
+        <p><strong>SHA-256</strong> is used in Bitcoin's PoW and address derivation. It's a one-way function: given any input, you get a deterministic 256-bit output. Changing one bit of input completely changes the output — the "avalanche effect."</p>
+        <p>Ethereum uses <strong>Keccak-256</strong> (not the NIST SHA-3 standard, despite being related). Addresses are the last 20 bytes of the Keccak-256 hash of the public key — not the public key itself.</p>
+        <div class="k-tags">
+          <span class="k-tag">secp256k1</span><span class="k-tag">ECDSA</span><span class="k-tag">SHA-256</span>
+          <span class="k-tag">Keccak-256</span><span class="k-tag">Discrete Log</span>
+        </div>
+      </div>
+
+      <div class="k-panel" id="panel-consensus-mech">
+        <div class="k-subtitle">// Network Agreement</div>
+        <h2>Consensus Mechanisms</h2>
+        <p><strong>Proof of Work</strong> forces miners to expend real-world energy to propose blocks. The probability of mining the next block equals your share of total hashrate. The longest valid chain wins — this is Nakamoto Consensus. 51% attack requires controlling majority of global hashrate, which is economically prohibitive for large chains.</p>
+        <p><strong>Proof of Stake</strong> replaces energy expenditure with capital at risk ("stake"). Validators are pseudorandomly selected weighted by stake. Slashing conditions punish equivocation (signing two conflicting blocks). Ethereum's implementation uses a "fork choice rule" (LMD-GHOST) combined with Casper FFG for finality.</p>
+        <div class="k-callout">
+          <div class="callout-label">// The Trilemma</div>
+          <p>Vitalik's Blockchain Trilemma: you can optimize for at most two of {Security, Scalability, Decentralization}. Bitcoin prioritizes security + decentralization. Many L2s trade some decentralization for scalability while inheriting L1 security.</p>
+        </div>
+        <p><strong>BFT-style consensus</strong> (used by Cosmos chains, Solana's Tower BFT) achieves instant finality but requires knowing the validator set in advance. Byzantine Fault Tolerant systems can tolerate up to ⌊(n-1)/3⌋ malicious validators.</p>
+        <div class="k-tags">
+          <span class="k-tag">Nakamoto Consensus</span><span class="k-tag">LMD-GHOST</span>
+          <span class="k-tag">Casper FFG</span><span class="k-tag">Slashing</span><span class="k-tag">BFT</span>
+        </div>
+      </div>
+
+      <div class="k-panel" id="panel-defi-deep">
+        <div class="k-subtitle">// Decentralized Finance</div>
+        <h2>DeFi Mechanics Deep Dive</h2>
+        <p><strong>AMMs and the x×y=k formula:</strong> Uniswap v2 maintains a constant product of token reserves. If pool has x ETH and y USDC, then x×y=k always. Buying ETH reduces x, forcing y to increase to maintain k. The price at any moment is y/x, but each trade moves along the curve — creating slippage.</p>
+        <p><strong>Concentrated Liquidity</strong> (Uniswap v3) lets LPs specify a price range. Capital is only active when price is within range, earning more fees. But if price moves out of range, the LP holds only the underperforming asset — this is "impermanent loss" (more accurately: divergence loss).</p>
+        <div class="k-callout">
+          <div class="callout-label">// Impermanent Loss Formula</div>
+          <p>IL = 2√r/(1+r) - 1 where r is the price ratio change. A 2× price move causes ~5.7% IL. A 4× move causes ~20% IL. This loss is "impermanent" only if price returns to entry — otherwise it's permanent.</p>
+        </div>
+        <p><strong>Flash loans</strong> allow borrowing unlimited assets within one transaction, requiring repayment before the transaction ends. If repayment fails, the whole transaction reverts. This enables arbitrage, collateral swaps, and self-liquidation — all atomically, without any capital.</p>
+        <div class="k-tags">
+          <span class="k-tag">x×y=k</span><span class="k-tag">Impermanent Loss</span><span class="k-tag">Flash Loans</span>
+          <span class="k-tag">Concentrated Liquidity</span><span class="k-tag">Slippage</span>
+        </div>
+      </div>
+
+      <div class="k-panel" id="panel-zk-proofs">
+        <div class="k-subtitle">// Advanced Cryptography</div>
+        <h2>Zero-Knowledge Proofs</h2>
+        <p>A ZK proof lets you convince someone that you know a secret, or that a statement is true, <strong>without revealing any information beyond the truth of the statement itself</strong>. Three properties must hold: Completeness (honest provers always convince), Soundness (cheaters can't fake proofs), and Zero-Knowledge (the verifier learns nothing extra).</p>
+        <p><strong>zk-SNARKs</strong> (Succinct Non-interactive ARguments of Knowledge) are the dominant form. "Succinct" means the proof is tiny (hundreds of bytes) and fast to verify, regardless of computation complexity. They require a "trusted setup" — a ceremony where toxic waste must be destroyed. Zcash's Powers of Tau involved thousands of participants so no single party could corrupt it.</p>
+        <div class="k-callout">
+          <div class="callout-label">// The Trusted Setup Problem</div>
+          <p>zk-STARKs (Scalable Transparent ARguments of Knowledge) eliminate the trusted setup using hash functions alone, at the cost of larger proof sizes. StarkWare uses STARKs; most zkEVMs (zkSync, Polygon) use SNARKs or hybrid approaches.</p>
+        </div>
+        <p><strong>Recursive proofs</strong> allow a proof to verify another proof. This enables ZK rollups to batch thousands of transactions into one proof that settles on L1. Recursive composition is why zkEVMs can scale: prove a block's execution, then prove that proof's verification, compressing work exponentially.</p>
+        <div class="k-tags">
+          <span class="k-tag">zk-SNARK</span><span class="k-tag">zk-STARK</span><span class="k-tag">Trusted Setup</span>
+          <span class="k-tag">Recursive Proofs</span><span class="k-tag">zkEVM</span>
+        </div>
+      </div>
+
+      <div class="k-panel" id="panel-mev">
+        <div class="k-subtitle">// Dark Forest</div>
+        <h2>MEV & the Mempool</h2>
+        <p><strong>MEV (Maximal Extractable Value)</strong> is profit extractable by block producers by reordering, including, or censoring transactions within a block. The Ethereum mempool is public — every pending transaction is visible, creating a competitive arena called "the dark forest."</p>
+        <p><strong>Front-running:</strong> a bot sees your large DEX buy in the mempool, submits the same trade with higher gas (priority fee), executes first, then you buy at a higher price. <strong>Sandwich attacks</strong> combine front-run + back-run: buy before you, sell after you, profiting from the price impact you cause.</p>
+        <div class="k-callout">
+          <div class="callout-label">// MEV Scale</div>
+          <p>Over $1.38B in MEV has been extracted from Ethereum since 2020 (via Flashbots data). Approximately 70%+ of Ethereum blocks are now built by MEV-Boost relays, meaning validators outsource block construction to specialized builders who maximize MEV.</p>
+        </div>
+        <p><strong>PBS (Proposer-Builder Separation)</strong> formalizes this: block proposers (validators) and block builders are separate roles. Builders compete to construct the most profitable block; proposers simply choose the highest-bidding builder. MEV-Boost is the current implementation. Enshrined PBS is a future Ethereum roadmap item.</p>
+        <div class="k-tags">
+          <span class="k-tag">MEV</span><span class="k-tag">Front-Running</span><span class="k-tag">Sandwich Attack</span>
+          <span class="k-tag">PBS</span><span class="k-tag">Flashbots</span><span class="k-tag">Dark Forest</span>
+        </div>
+      </div>
+
+      <div class="k-panel" id="panel-layer2">
+        <div class="k-subtitle">// Scaling Solutions</div>
+        <h2>Layer 2 Architecture</h2>
+        <p><strong>Optimistic Rollups</strong> (Optimism, Arbitrum) assume all transactions are valid by default. They post transaction data to L1 as calldata, but only run computation if someone submits a fraud proof. The 7-day challenge window is what lets withdrawals take a week — it's the time for fraud proofs to be submitted.</p>
+        <p><strong>ZK Rollups</strong> (zkSync, Starknet, Polygon zkEVM) prove every state transition cryptographically. Withdrawals are instant (no challenge period). But generating ZK proofs is computationally expensive, and achieving full EVM equivalence in ZK circuits is extremely hard.</p>
+        <div class="k-callout">
+          <div class="callout-label">// Data Availability</div>
+          <p>EIP-4844 (Proto-Danksharding) introduced "blobs" — a new data type attached to blocks that's cheaper than calldata and auto-pruned after ~18 days. This reduced L2 fees by 10-100×. Full Danksharding will add 64 blobs/block with Data Availability Sampling (DAS).</p>
+        </div>
+        <p><strong>Validiums</strong> use ZK proofs for computation but store data off-chain, achieving higher throughput at the cost of weaker data availability guarantees. <strong>Sovereign rollups</strong> (Celestia ecosystem) separate execution, settlement, and data availability into independent layers.</p>
+        <div class="k-tags">
+          <span class="k-tag">Optimistic Rollup</span><span class="k-tag">ZK Rollup</span><span class="k-tag">EIP-4844</span>
+          <span class="k-tag">Fraud Proof</span><span class="k-tag">Validium</span><span class="k-tag">Data Availability</span>
+        </div>
+      </div>
+
+      <div class="k-panel" id="panel-tokenomics">
+        <div class="k-subtitle">// Economic Design</div>
+        <h2>Tokenomics & Mechanism Design</h2>
+        <p><strong>Token supply mechanics:</strong> Bitcoin is deflationary — hard cap of 21M, halvings every ~4 years. Ethereum switched to deflationary under EIP-1559, which burns a base fee on every transaction. When blocks are full, ETH can be net deflationary — "ultrasound money."</p>
+        <p><strong>EIP-1559</strong> replaced the first-price auction gas model. Now: base fee (burned) + priority fee (to validators). Base fee adjusts automatically: up when blocks are >50% full, down when <50%. This creates more predictable fees and reduces gas wars.</p>
+        <div class="k-callout">
+          <div class="callout-label">// Reflexivity</div>
+          <p>George Soros's concept applies powerfully to crypto: token price affects protocol usage (higher price = more liquidity = more users) which affects token fundamentals (fees, burn rate, yield) which affects price. This reflexive loop amplifies both bull and bear cycles.</p>
+        </div>
+        <p><strong>Vote-escrow tokenomics</strong> (veCRV model): lock tokens for up to 4 years to receive veTokens. Longer locks = more governance power + fee share. This aligns long-term holders, reduces circulating supply, and launched the "Curve Wars" — protocols bribing veCRV holders to direct liquidity emissions.</p>
+        <div class="k-tags">
+          <span class="k-tag">EIP-1559</span><span class="k-tag">Deflationary</span><span class="k-tag">veCRV</span>
+          <span class="k-tag">Curve Wars</span><span class="k-tag">Reflexivity</span><span class="k-tag">Emissions</span>
+        </div>
+      </div>
+
+      <div class="k-panel" id="panel-bridges">
+        <div class="k-subtitle">// Cross-Chain</div>
+        <h2>Bridges & Interoperability</h2>
+        <p>Cross-chain bridges are among the most dangerous attack surfaces in crypto — over $2.5B was stolen from bridges in 2022 alone (Ronin: $625M, Wormhole: $320M, Nomad: $190M). Understanding why requires understanding trust models.</p>
+        <p><strong>Lock-and-mint bridges:</strong> lock native token on chain A, mint wrapped version on chain B. The wrapped token's security is entirely dependent on the bridge contract — if it's exploited, the wrapped token becomes unbacked. This is what happened with Wormhole.</p>
+        <div class="k-callout">
+          <div class="callout-label">// Trust Spectrum</div>
+          <p>Bridges range from trusted (multisig custodians — least secure) → optimistic (fraud proofs, 7-day delay) → ZK-verified (cryptographic proofs, fastest finality, hardest to build). The canonical L1→L2 bridge for a rollup is the most secure, inheriting L1 security.</p>
+        </div>
+        <p><strong>IBC (Inter-Blockchain Communication)</strong> is the gold standard in the Cosmos ecosystem — a light-client based protocol that verifies state proofs on the destination chain. No trusted intermediaries. <strong>LayerZero</strong> uses an oracle + relayer model with cryptoeconomic incentives rather than full state verification.</p>
+        <div class="k-tags">
+          <span class="k-tag">Lock-and-Mint</span><span class="k-tag">IBC</span><span class="k-tag">LayerZero</span>
+          <span class="k-tag">Light Client</span><span class="k-tag">Trust Model</span>
+        </div>
+      </div>
+
+      <div class="k-panel" id="panel-oracles">
+        <div class="k-subtitle">// Real-World Data</div>
+        <h2>Oracle Networks</h2>
+        <p>Smart contracts are deterministic and isolated — they cannot read external data (prices, weather, sports results). Oracles are the bridge. But introducing external data introduces trust assumptions, breaking the trustless nature of on-chain execution.</p>
+        <p><strong>Chainlink</strong> uses a decentralized network of node operators. For price feeds, multiple nodes fetch from multiple data sources, the median is taken, and the answer is committed on-chain. Node operators stake LINK as collateral — they're slashed for incorrect data. Aggregation is done via a "FluxAggregator" or "OffchainAggregation" (OCR2) contract.</p>
+        <div class="k-callout">
+          <div class="callout-label">// Oracle Manipulation</div>
+          <p>Protocols using on-chain DEX spot prices as oracles are vulnerable to flash loan manipulation. Attacker borrows $100M, moves a pool price, exploits a protocol reading that price, repays the loan — all in one transaction. Time-weighted average prices (TWAPs) mitigate this but add latency.</p>
+        </div>
+        <p><strong>Pyth Network</strong> takes a different approach: publish-then-aggregate. Data providers (exchanges, market makers) push prices on-chain at high frequency. Consumers pull the latest price. Pyth uses a "confidence interval" alongside the price, communicating data uncertainty — a more nuanced model than a single point estimate.</p>
+        <div class="k-tags">
+          <span class="k-tag">Chainlink</span><span class="k-tag">TWAP</span><span class="k-tag">Pyth</span>
+          <span class="k-tag">Oracle Manipulation</span><span class="k-tag">OCR2</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">CRYPTOCATED</div>
+    <div class="footer-text">Interactive crypto education. No real money required.</div>
+  </div>
+  <div class="footer-text">Built for curious minds. © 2025</div>
+</footer>
+
+<!-- ══════ MODALS ══════ -->
+
+<!-- BLOCKCHAIN -->
+<div class="modal-overlay" id="modal-blockchain">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-top-left">
+        <div class="m-tag">// Game 01 — Blockchain</div>
+        <h2>CHAIN BUILDER</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('blockchain')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--gray2);font-size:.87rem;line-height:1.7;margin-bottom:20px;font-weight:300;">
+        Click blocks from the pool to add them to the chain. Each block's "prev" hash must match the previous block's hash. Build a valid chain of 4 blocks!
+      </p>
+      <div style="margin-bottom:12px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Your Chain</div>
+        <div class="chain-dropzone" id="chain-zone">
+          <span style="color:var(--gray);font-family:'IBM Plex Mono',monospace;font-size:.75rem;">← click blocks below to add them here</span>
+        </div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Block Pool</div>
+      <div class="chain-pool" id="chain-pool"></div>
+      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
+        <button class="g-btn g-btn-lime" onclick="validateChain()">Validate Chain</button>
+        <button class="g-btn g-btn-ghost" onclick="resetBlockchain()">Reset</button>
+      </div>
+      <div class="game-feedback" id="fb-blockchain"></div>
+      <div class="game-info-box"><strong>💡 Concept:</strong> Each block contains a cryptographic hash of the previous block's header. This creates an immutable history — altering any block invalidates all subsequent hashes, immediately detectable by any node.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WALLET QUIZ -->
+<div class="modal-overlay" id="modal-wallet">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-top-left">
+        <div class="m-tag">// Game 02 — Keys & Wallets</div>
+        <h2>KEY MASTER</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('wallet')">✕</button>
+    </div>
+    <div class="modal-body" id="wallet-body">
+      <div class="quiz-meta">
+        <span id="quiz-counter" class="quiz-score-badge">Q1 / 10</span>
+        <span id="quiz-score-live" class="quiz-score-badge" style="color:var(--lime);">Score: 0</span>
+      </div>
+      <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="quiz-fill" style="width:0%"></div></div>
+      <div class="quiz-q" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div class="game-feedback" id="fb-wallet"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRADING -->
+<div class="modal-overlay" id="modal-trading">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-top-left">
+        <div class="m-tag">// Game 03 — Markets</div>
+        <h2>VOLATILE MARKET</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('trading')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="trader-stats">
+        <div class="t-stat"><div class="t-stat-label">Cash</div><div class="t-stat-val" id="t-cash" style="color:var(--lime)">$10,000</div></div>
+        <div class="t-stat"><div class="t-stat-label">BTC</div><div class="t-stat-val" id="t-btc">0.0000</div></div>
+        <div class="t-stat"><div class="t-stat-label">Portfolio</div><div class="t-stat-val" id="t-total">$10,000</div></div>
+        <div class="t-stat"><div class="t-stat-label">P&L</div><div class="t-stat-val" id="t-pnl">$0</div></div>
+      </div>
+      <div class="price-area">
+        <div class="price-chart" id="price-chart"></div>
+        <div class="price-row">
+          <span class="price-big" id="t-price">$42,000</span>
+          <span class="price-chg up" id="t-chg">+0.00%</span>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--gray);margin-top:4px;letter-spacing:1px;">BTC/USD — SIMULATED</div>
+      </div>
+      <div class="trade-row">
+        <button class="g-btn g-btn-lime" style="flex:1" onclick="doTrade('buy')">BUY $500</button>
+        <button class="g-btn g-btn-red" style="flex:1" onclick="doTrade('sell')">SELL $500</button>
+        <button class="g-btn g-btn-ghost" style="flex:1" onclick="doHold()">HOLD ⏭</button>
+      </div>
+      <div class="trade-log-box" id="trade-log"></div>
+      <div class="game-info-box"><strong>💡 Concept:</strong> Crypto markets exhibit extreme volatility, liquidity gaps, and 24/7 trading. Unlike stocks, there's no circuit breaker. "Time in the market beats timing the market" — but the game makes timing tempting.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MINING -->
+<div class="modal-overlay" id="modal-mining">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-top-left">
+        <div class="m-tag">// Game 04 — Proof of Work</div>
+        <h2>HASH MINER</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('mining')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--gray2);font-size:.87rem;line-height:1.7;margin-bottom:16px;font-weight:300;">Find a nonce that makes the hash start with enough zeros. Higher difficulty = exponentially more guesses needed.</p>
+      <div class="diff-row">
+        <button class="d-btn active" onclick="setDiff(1,this)">Easy — 1 zero</button>
+        <button class="d-btn" onclick="setDiff(2,this)">Medium — 2 zeros</button>
+        <button class="d-btn" onclick="setDiff(3,this)">Hard — 3 zeros</button>
+      </div>
+      <div class="miner-display">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase;">Nonce</div>
+        <div class="miner-nonce" id="m-nonce">0</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase;margin-top:8px;">Hash Output</div>
+        <div class="miner-hash" id="m-hash">Waiting to mine...</div>
+      </div>
+      <div class="miner-prog"><div class="miner-prog-fill" id="m-prog"></div></div>
+      <button class="g-btn g-btn-lime" id="m-btn" onclick="startMine()" style="width:100%;padding:14px;border-radius:12px;font-size:.95rem;">⛏ Mine Block</button>
+      <div class="game-feedback" id="fb-mining"></div>
+      <div class="blocks-counter"><span class="bc-num" id="m-count">0</span><span class="bc-label">blocks mined</span></div>
+      <div class="game-info-box"><strong>💡 Concept:</strong> Each leading zero requires ~16× more attempts on average (since each hex char has 1/16 chance of being 0). Bitcoin currently requires ~19 leading zeros in binary — that's why mining consumes immense energy.</div>
+    </div>
+  </div>
+</div>
+
+<!-- DEFI -->
+<div class="modal-overlay" id="modal-defi">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-top-left">
+        <div class="m-tag">// Game 05 — AMM / DeFi</div>
+        <h2>LIQUIDITY POOL</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('defi')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--gray2);font-size:.87rem;line-height:1.7;margin-bottom:16px;font-weight:300;">Add liquidity to the ETH/USDC pool and watch how your share, fees, and impermanent loss change with the pool composition.</p>
+      <div class="defi-pool-visual">
+        <div class="pool-chart">
+          <div class="pool-col"><div class="pool-fill" id="p-eth" style="height:70px;background:var(--blue);width:50px;margin:0 auto;"></div><div class="pool-lbl">ETH Pool</div></div>
+          <div class="pool-col"><div class="pool-fill" id="p-usdc" style="height:50px;background:var(--lime);width:50px;margin:0 auto;"></div><div class="pool-lbl">USDC Pool</div></div>
+          <div class="pool-col"><div class="pool-fill" id="p-you" style="height:8px;background:var(--amber);width:50px;margin:0 auto;"></div><div class="pool-lbl">Your Share</div></div>
+          <div class="pool-col" style="flex:2;">
+            <div class="apy-row" style="height:100%;">
+              <div><div class="apy-label">Est. APY</div><div class="apy-val" id="d-apy">4.2%</div></div>
+              <div style="text-align:right;"><div class="apy-label">Your Share</div><div class="apy-val" id="d-share" style="color:var(--amber)">0.3%</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--gray);text-align:center;padding:8px 0;border-top:1px solid var(--border);">
+          Pool: x×y = k &nbsp;|&nbsp; k = <span id="d-k">--</span> &nbsp;|&nbsp; Implicit ETH Price: $<span id="d-price">2,000</span>
+        </div>
+      </div>
+      <div class="slider-group">
+        <div class="sl-row">
+          <span class="sl-label">ETH</span>
+          <input type="range" min="0" max="10" step="0.1" value="1" id="eth-sl" oninput="updateDefi()">
+          <span class="sl-val" id="eth-slv">1.0 ETH</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-label">USDC</span>
+          <input type="range" min="0" max="20000" step="100" value="2000" id="usdc-sl" oninput="updateDefi()">
+          <span class="sl-val" id="usdc-slv">$2,000</span>
+        </div>
+      </div>
+      <div id="il-warning" style="display:none;" class="game-feedback err"></div>
+      <div class="game-info-box"><strong>💡 Concept:</strong> The x×y=k invariant means buying one asset raises its price automatically. Large trades cause significant slippage. Impermanent loss occurs when the pool price diverges from when you deposited.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ZK PROVER -->
+<div class="modal-overlay" id="modal-zk">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-top-left">
+        <div class="m-tag">// Game 06 — Zero-Knowledge</div>
+        <h2>ZK PROVER</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('zk')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--gray2);font-size:.87rem;line-height:1.7;margin-bottom:20px;font-weight:300;">
+        Prove you know a secret number without revealing it. Walk through the interactive ZK protocol step by step.
+      </p>
+      <div class="zk-proof-area" id="zk-area"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+        <button class="g-btn g-btn-lime" id="zk-btn" onclick="zkNext()">Begin Protocol →</button>
+        <button class="g-btn g-btn-ghost" onclick="zkReset()">Reset</button>
+      </div>
+      <div class="game-feedback" id="fb-zk"></div>
+      <div class="game-info-box"><strong>💡 Concept:</strong> This Sigma protocol is the basis of zk-SNARKs. The prover commits to a value, the verifier challenges with a random value, and the prover responds. Repeating many rounds reduces cheating probability exponentially.</div>
+    </div>
+  </div>
+</div>
+
+<!-- NFT -->
+<div class="modal-overlay" id="modal-nft">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-top-left">
+        <div class="m-tag">// Game 07 — NFTs</div>
+        <h2>NFT MEMORY</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('nft')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="nft-hdr">
+        <div class="nft-hdr-stat"><div class="nft-hdr-num" id="n-moves">0</div><div class="nft-hdr-label">Moves</div></div>
+        <div class="nft-hdr-stat"><div class="nft-hdr-num" id="n-matched">0/8</div><div class="nft-hdr-label">Matched</div></div>
+        <div class="nft-hdr-stat"><div class="nft-hdr-num" id="n-time">0s</div><div class="nft-hdr-label">Time</div></div>
+      </div>
+      <div class="nft-board" id="nft-board"></div>
+      <button class="g-btn g-btn-lime" onclick="initNFT()" style="width:100%;padding:12px;border-radius:10px;">↻ New Game</button>
+      <div class="game-feedback" id="fb-nft"></div>
+      <div class="game-info-box"><strong>💡 Concept:</strong> Each NFT pair represents a token with a unique ID stored on-chain. The metadata (image, traits) lives on IPFS — a content-addressed system. If the IPFS pin is dropped, the image is gone even though the token remains on-chain.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MEV -->
+<div class="modal-overlay" id="modal-mev">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-top-left">
+        <div class="m-tag">// Game 08 — MEV</div>
+        <h2>MEMPOOL SNIPER</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('mev')">✕</button>
+    </div>
+    <div class="modal-body" id="mev-body"></div>
+  </div>
+</div>
+
+<!-- CONSENSUS VOTE -->
+<div class="modal-overlay" id="modal-consensus">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-top-left">
+        <div class="m-tag">// Game 09 — PoS Consensus</div>
+        <h2>VALIDATOR VOTE</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal('consensus')">✕</button>
+    </div>
+    <div class="modal-body" id="consensus-body"></div>
+  </div>
+</div>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=(mx-4)+'px'; cursor.style.top=(my-4)+'px';
+});
+setInterval(()=>{
+  rx+=(mx-rx)*.15; ry+=(my-ry)*.15;
+  ring.style.left=(rx-16)+'px'; ring.style.top=(ry-16)+'px';
+},16);
+
+// TICKER
+const tickerData=[
+  {name:'BTC/USD',val:'$67,420',chg:'+2.3%',up:true},
+  {name:'ETH/USD',val:'$3,811',chg:'+1.8%',up:true},
+  {name:'SOL/USD',val:'$182',chg:'-0.9%',up:false},
+  {name:'ARB/USD',val:'$1.24',chg:'+4.1%',up:true},
+  {name:'MATIC',val:'$0.89',chg:'-1.2%',up:false},
+  {name:'LINK/USD',val:'$17.40',chg:'+3.0%',up:true},
+  {name:'OP/USD',val:'$2.31',chg:'+5.2%',up:true},
+  {name:'AVAX/USD',val:'$38.50',chg:'-0.4%',up:false},
+];
+function buildTicker(){
+  const track=document.getElementById('ticker-track');
+  const all=[...tickerData,...tickerData];
+  track.innerHTML=all.map(t=>`
+    <div class="ticker-item">
+      <span class="ticker-name">${t.name}</span>
+      <span class="ticker-val">${t.val}</span>
+      <span class="${t.up?'ticker-up':'ticker-down'}">${t.chg}</span>
+    </div>
+  `).join('');
+}
+buildTicker();
+
+// MODAL
+function openGame(id){
+  document.getElementById('modal-'+id).classList.add('open');
+  const inits={blockchain:initBlockchain,wallet:initWallet,trading:initTrading,
+    mining:initMining,defi:initDefi,zk:initZK,nft:initNFT,mev:initMEV,consensus:initConsensus};
+  if(inits[id]) inits[id]();
+}
+function closeModal(id){
+  document.getElementById('modal-'+id).classList.remove('open');
+  if(id==='trading') clearInterval(tradeInterval);
+  if(id==='nft') clearInterval(nftInterval);
+}
+document.querySelectorAll('.modal-overlay').forEach(el=>{
+  el.addEventListener('click',e=>{ if(e.target===el) el.classList.remove('open'); });
+});
+
+// KNOWLEDGE TABS
+function showPanel(id){
+  document.querySelectorAll('.k-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.k-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ══ GAME 1: BLOCKCHAIN ══
+const CHAIN_BLOCKS=[
+  {id:1,label:'Genesis',hash:'000a3f8b',prevHash:'00000000',data:'Coinbase →50BTC'},
+  {id:2,label:'Block #2',hash:'001b7c2e',prevHash:'000a3f8b',data:'Alice→Bob 2BTC'},
+  {id:3,label:'Block #3',hash:'002e4d1f',prevHash:'001b7c2e',data:'Bob→Carol 1BTC'},
+  {id:4,label:'Block #4',hash:'003c9f5a',prevHash:'002e4d1f',data:'Carol→Dave 0.5BTC'},
+];
+let chainBuilt=[],chainPool=[];
+
+function initBlockchain(){
+  chainBuilt=[];
+  chainPool=[...CHAIN_BLOCKS].sort(()=>Math.random()-.5);
+  renderChainGame();
+  const fb=document.getElementById('fb-blockchain');
+  fb.className='game-feedback';
+}
+
+function renderChainGame(){
+  const zone=document.getElementById('chain-zone');
+  zone.innerHTML=chainBuilt.length===0
+    ? '<span style="color:var(--gray);font-family:\'IBM Plex Mono\',monospace;font-size:.75rem;">← click blocks below to add them here</span>'
+    : chainBuilt.map((b,i)=>`
+        <div class="chain-block placed">
+          <div style="color:var(--white);font-size:.78rem;font-weight:600;">${b.label}</div>
+          <div class="b-hash">prev: ${b.prevHash}</div>
+          <div class="b-hash">hash: ${b.hash}</div>
+          <div class="b-hash" style="color:var(--gray2)">${b.data}</div>
+        </div>
+        ${i<chainBuilt.length-1?'<span class="chain-arrow">→</span>':''}
+      `).join('');
+  
+  const pool=document.getElementById('chain-pool');
+  pool.innerHTML=chainPool.map(b=>`
+    <div class="chain-block" onclick="addBlock(${b.id})">
+      <div style="color:var(--white);font-size:.78rem;font-weight:600;">${b.label}</div>
+      <div class="b-hash">${b.data}</div>
+    </div>
+  `).join('');
+}
+
+function addBlock(id){
+  const i=chainPool.findIndex(b=>b.id===id);
+  if(i<0) return;
+  chainBuilt.push(chainPool.splice(i,1)[0]);
+  renderChainGame();
+}
+
+function validateChain(){
+  const fb=document.getElementById('fb-blockchain');
+  if(chainBuilt.length<4){fb.textContent='Add all 4 blocks first.';fb.className='game-feedback err';return;}
+  let ok=chainBuilt[0].id===1;
+  for(let i=1;i<chainBuilt.length;i++) if(chainBuilt[i].prevHash!==chainBuilt[i-1].hash) ok=false;
+  if(ok){
+    fb.textContent='✓ Valid blockchain! Each block\'s prevHash matches the prior block\'s hash. The chain is cryptographically bound — altering any block breaks all subsequent hashes.';
+    fb.className='game-feedback ok';
+  } else {
+    fb.textContent='✗ Invalid chain. Check that the Genesis block is first, and each block\'s prevHash matches the previous block\'s hash.';
+    fb.className='game-feedback err';
+  }
+}
+
+function resetBlockchain(){initBlockchain();}
+
+// ══ GAME 2: WALLET QUIZ ══
+const QUESTIONS=[
+  {q:'What does a private key actually prove?',opts:['Your identity on the blockchain','Cryptographic ownership — the ability to sign transactions spending those coins','Your account balance','Your public wallet address'],a:1},
+  {q:'Why is reusing the same k-nonce in ECDSA catastrophic?',opts:['It makes transactions slower','It allows anyone to mathematically derive your private key from two signatures','It invalidates your public key','It causes double-spend'],a:1},
+  {q:'What is a BIP-32 HD (Hierarchical Deterministic) wallet?',opts:['A hardware wallet standard','A wallet that generates all keys from a single master seed, enabling one backup for infinite keys','A wallet encrypted with AES-256','A multi-sig wallet requiring 3 of 5 signers'],a:1},
+  {q:'What is the difference between a custodial and non-custodial wallet?',opts:['Custodial wallets are free, non-custodial cost money','In custodial wallets the exchange holds your private keys; non-custodial means you hold them','Non-custodial wallets don\'t support NFTs','Custodial wallets are hardware-based'],a:1},
+  {q:'A "watch-only" wallet contains:',opts:['Both public and private keys','Only the public key / address — it can observe balances but not sign transactions','The seed phrase in encrypted form','A hardware secure element'],a:1},
+  {q:'Why are Ethereum addresses 20 bytes, not 32 bytes like the public key hash?',opts:['It\'s a design mistake','The full 32-byte Keccak-256 hash is computed from the public key, then only the last 20 bytes are taken as the address','Ethereum uses SHA-256 which outputs 20 bytes','To save gas fees'],a:1},
+  {q:'What is "address poisoning"?',opts:['Sending spam transactions to clog a wallet','An attacker creates a vanity address similar to one in your history, hoping you\'ll copy-paste it when sending funds','A form of on-chain SQL injection','Overloading the mempool with fake transactions'],a:1},
+  {q:'What does EIP-4361 (Sign-In with Ethereum) solve?',opts:['Reduces gas costs for signing','Provides a standardized human-readable authentication message format, preventing phishing via ambiguous signing prompts','Enables multisig with hardware wallets','Adds biometric authentication to MetaMask'],a:1},
+  {q:'What is a "rainbow table attack" and why does crypto avoid it?',opts:['An attack using colorful UI to confuse users','Pre-computed hash lookup tables for cracking passwords — crypto uses key stretching (PBKDF2/bcrypt) and salts to make these infeasible','An exploit in the EVM assembly language','A Sybil attack variant on proof-of-stake'],a:1},
+  {q:'What makes a "seed phrase" (mnemonic) from BIP-39 recoverable on any compatible wallet?',opts:['It\'s stored on a central server','The mnemonic encodes entropy following a standardized wordlist + checksum; any BIP-39-compliant wallet derives identical keys from the same phrase','It\'s backed up automatically to IPFS','Each word maps to a specific blockchain address'],a:1},
+];
+let qIdx=0,qScore=0,qAnswered=false;
+
+function initWallet(){qIdx=0;qScore=0;qAnswered=false;renderQ();}
+
+function renderQ(){
+  if(qIdx>=QUESTIONS.length){
+    document.getElementById('wallet-body').innerHTML=`
+      <div style="text-align:center;padding:20px 0;">
+        <div style="font-size:3rem;margin-bottom:16px;">${qScore>=7?'🏆':'📚'}</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:1px;margin-bottom:4px;">
+          ${qScore} / ${QUESTIONS.length}
+        </div>
+        <p style="color:var(--gray2);margin-bottom:24px;font-size:.9rem;">
+          ${qScore>=8?'Expert-level wallet knowledge.':qScore>=5?'Solid foundation. Review the cryptography section.':'Keep studying — wallet security is critical.'}
+        </p>
+        <button class="g-btn g-btn-lime" onclick="initWallet()" style="padding:12px 32px;">Try Again</button>
+      </div>`;
+    return;
+  }
+  const q=QUESTIONS[qIdx];
+  document.getElementById('quiz-counter').textContent=`Q${qIdx+1} / ${QUESTIONS.length}`;
+  document.getElementById('quiz-score-live').textContent=`Score: ${qScore}`;
+  document.getElementById('quiz-fill').style.width=((qIdx/QUESTIONS.length)*100)+'%';
+  document.getElementById('quiz-q').textContent=q.q;
+  document.getElementById('quiz-opts').innerHTML=q.opts.map((o,i)=>`
+    <button class="q-opt" onclick="answerQ(${i})">${o}</button>
+  `).join('');
+  const fb=document.getElementById('fb-wallet');
+  fb.className='game-feedback';
+  qAnswered=false;
+}
+
+function answerQ(i){
+  if(qAnswered) return;
+  qAnswered=true;
+  const q=QUESTIONS[qIdx];
+  document.querySelectorAll('.q-opt').forEach((o,idx)=>{
+    if(idx===q.a) o.classList.add('correct');
+    else if(idx===i) o.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb-wallet');
+  if(i===q.a){qScore++;fb.textContent='✓ Correct.';fb.className='game-feedback ok';}
+  else{fb.textContent=`✗ Correct answer: "${q.opts[q.a]}"`;fb.className='game-feedback err';}
+  setTimeout(()=>{qIdx++;renderQ();},2000);
+}
+
+// ══ GAME 3: TRADING ══
+let tCash=10000,tBTC=0,tPrice=42000,tHist=[42000],tradeInterval=null,tRound=0;
+
+function initTrading(){
+  tCash=10000;tBTC=0;tPrice=42000;tHist=[42000];tRound=0;
+  if(tradeInterval) clearInterval(tradeInterval);
+  updateTrader();
+  document.getElementById('trade-log').innerHTML='<div class="log-line log-hold">— Session started. $10,000 cash. BTC @ $42,000 —</div>';
+  tradeInterval=setInterval(tickTrade,2000);
+}
+
+function tickTrade(){
+  const vol=0.035+Math.random()*0.04;
+  const dir=Math.random()<0.52?1:-1;
+  tPrice=Math.max(5000,Math.round(tPrice*(1+dir*vol*(Math.random()))));
+  tHist.push(tPrice);
+  if(tHist.length>22) tHist.shift();
+  updateTrader();
+}
+
+function updateTrader(){
+  const total=tCash+tBTC*tPrice;
+  const pnl=total-10000;
+  document.getElementById('t-cash').textContent='$'+Math.round(tCash).toLocaleString();
+  document.getElementById('t-btc').textContent=tBTC.toFixed(4);
+  document.getElementById('t-total').textContent='$'+Math.round(total).toLocaleString();
+  const pe=document.getElementById('t-pnl');
+  pe.textContent=(pnl>=0?'+':'')+`$${Math.round(pnl).toLocaleString()}`;
+  pe.style.color=pnl>=0?'var(--lime)':'var(--red)';
+  document.getElementById('t-price').textContent='$'+tPrice.toLocaleString();
+  const prev=tHist[tHist.length-2]||tPrice;
+  const chgPct=((tPrice-prev)/prev*100).toFixed(2);
+  const ce=document.getElementById('t-chg');
+  ce.textContent=(chgPct>=0?'+':'')+chgPct+'%';
+  ce.className='price-chg '+(chgPct>=0?'up':'dn');
+  const max=Math.max(...tHist),min=Math.min(...tHist),range=max-min||1;
+  document.getElementById('price-chart').innerHTML=tHist.map((v,i)=>{
+    const h=Math.round(((v-min)/range)*62+8);
+    const up=i===0||v>=tHist[i-1];
+    return `<div class="p-bar" style="height:${h}px;background:${up?'var(--lime)':'var(--red)'};"></div>`;
+  }).join('');
+}
+
+function tlog(msg,cls){
+  const log=document.getElementById('trade-log');
+  const d=document.createElement('div');
+  d.className='log-line '+cls;
+  d.textContent=msg;
+  log.prepend(d);
+}
+
+function doTrade(type){
+  if(type==='buy'){
+    const cost=Math.min(500,tCash);
+    if(cost<5){tlog('⚠ Insufficient cash',);return;}
+    const btc=cost/tPrice; tCash-=cost; tBTC+=btc;
+    tlog(`BUY +${btc.toFixed(5)} BTC @ $${tPrice.toLocaleString()} (cost $${Math.round(cost)})`, 'log-buy');
+  } else {
+    const btcAmt=Math.min(500/tPrice,tBTC);
+    if(btcAmt<0.00001){tlog('⚠ No BTC to sell');return;}
+    const proceeds=btcAmt*tPrice; tBTC-=btcAmt; tCash+=proceeds;
+    tlog(`SELL -${btcAmt.toFixed(5)} BTC @ $${tPrice.toLocaleString()} (+$${Math.round(proceeds)})`, 'log-sell');
+  }
+  updateTrader();
+}
+
+function doHold(){
+  tRound++;
+  tlog(`HOLD — round ${tRound}. Price: $${tPrice.toLocaleString()}`,'log-hold');
+  if(tRound>=25){
+    clearInterval(tradeInterval);
+    const total=tCash+tBTC*tPrice;
+    tlog(`GAME OVER — Final: $${Math.round(total).toLocaleString()} | P&L: ${total>=10000?'+':''}$${Math.round(total-10000).toLocaleString()}`,'log-hold');
+  }
+}
+
+// ══ GAME 4: MINING ══
+let mDiff=1,mCount=0,mActive=false;
+
+function initMining(){
+  mCount=0;
+  document.getElementById('m-count').textContent='0';
+  document.getElementById('m-hash').innerHTML='Waiting to mine...';
+  document.getElementById('m-nonce').textContent='0';
+  document.getElementById('m-prog').style.width='0%';
+  const fb=document.getElementById('fb-mining');
+  fb.className='game-feedback';
+}
+
+function setDiff(d,el){
+  mDiff=d;
+  document.querySelectorAll('.d-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function rndHash(diff,winning){
+  const hex='0123456789abcdef';
+  if(winning){
+    let h='';
+    for(let i=0;i<diff;i++) h+='0';
+    for(let i=diff;i<64;i++) h+=hex[Math.floor(Math.random()*16)];
+    return h;
+  }
+  let h='';
+  for(let i=0;i<64;i++) h+=hex[Math.floor(Math.random()*16)];
+  return h;
+}
+
+function startMine(){
+  if(mActive) return;
+  mActive=true;
+  const btn=document.getElementById('m-btn');
+  btn.disabled=true;
+  const fb=document.getElementById('fb-mining');
+  fb.className='game-feedback';
+  const winAt=mDiff===1?15+Math.floor(Math.random()*20):mDiff===2?50+Math.floor(Math.random()*60):150+Math.floor(Math.random()*150);
+  let n=0;
+  const speed=mDiff===3?35:mDiff===2?55:80;
+  const iv=setInterval(()=>{
+    n++;
+    document.getElementById('m-prog').style.width=Math.min(99,(n/winAt*100))+'%';
+    document.getElementById('m-nonce').textContent=n.toLocaleString();
+    if(n>=winAt){
+      clearInterval(iv);
+      const h=rndHash(mDiff,true);
+      const zeros=h.substring(0,mDiff);
+      const rest=h.substring(mDiff);
+      document.getElementById('m-hash').innerHTML=`<span class="h-zeros">${zeros}</span><span class="h-rest">${rest}</span>`;
+      document.getElementById('m-prog').style.width='100%';
+      mCount++;
+      document.getElementById('m-count').textContent=mCount;
+      fb.textContent=`✓ Block mined! Valid hash found after ${n.toLocaleString()} attempts. Difficulty: ${mDiff} zero(s). Expected avg: ${Math.round(16**mDiff/2).toLocaleString()} attempts.`;
+      fb.className='game-feedback ok';
+      btn.disabled=false;
+      mActive=false;
+    } else {
+      document.getElementById('m-hash').innerHTML=rndHash(0,false);
+    }
+  },speed);
+}
+
+// ══ GAME 5: DEFI ══
+function initDefi(){updateDefi();}
+function updateDefi(){
+  const eth=parseFloat(document.getElementById('eth-sl').value);
+  const usdc=parseFloat(document.getElementById('usdc-sl').value);
+  document.getElementById('eth-slv').textContent=eth.toFixed(1)+' ETH';
+  document.getElementById('usdc-slv').textContent='$'+usdc.toLocaleString();
+  const POOL_ETH=500,POOL_USDC=1000000;
+  const impliedPrice=POOL_USDC/POOL_ETH;
+  const userVal=eth*impliedPrice+usdc;
+  const totalNew=(POOL_ETH+eth)*((POOL_USDC+usdc)/1);
+  const sharePct=userVal/(POOL_ETH*impliedPrice+POOL_USDC+userVal)*100;
+  const k=((POOL_ETH+eth)*(POOL_USDC+usdc)).toExponential(3);
+  document.getElementById('d-k').textContent=k;
+  document.getElementById('d-price').textContent=Math.round(impliedPrice).toLocaleString();
+  const apy=(5+sharePct*0.8+Math.random()*0.5).toFixed(1);
+  document.getElementById('d-apy').textContent=apy+'%';
+  document.getElementById('d-share').textContent=sharePct.toFixed(2)+'%';
+  const eH=Math.min(85,Math.round((POOL_ETH/600)*80));
+  const uH=Math.min(85,Math.round((POOL_USDC/1200000)*70));
+  const yH=Math.min(80,Math.round(sharePct*3)+4);
+  document.getElementById('p-eth').style.height=eH+'px';
+  document.getElementById('p-usdc').style.height=uH+'px';
+  document.getElementById('p-you').style.height=yH+'px';
+  const ratio=(eth*impliedPrice)/(usdc||1);
+  const warn=document.getElementById('il-warning');
+  if(eth>0&&usdc>0&&(ratio>3||ratio<0.33)){
+    warn.style.display='block';
+    warn.textContent=`⚠ Unbalanced ratio (${ratio.toFixed(2)}× ETH:USDC). AMM pools expect equal $ value of both assets. Significant impermanent loss risk if price moves.`;
+    warn.className='game-feedback err';
+  } else {
+    warn.style.display='none';
+  }
+}
+
+// ══ GAME 6: ZK PROVER ══
+let zkStep=0,zkSecret=0,zkR=0,zkChallenge=0;
+
+function initZK(){
+  zkStep=0;zkSecret=Math.floor(Math.random()*90)+10;zkR=0;zkChallenge=0;
+  renderZK();
+  document.getElementById('fb-zk').className='game-feedback';
+}
+
+function zkReset(){initZK();}
+
+function renderZK(){
+  const steps=[
+    {num:1,done:zkStep>0,title:'Choose a Secret',desc:`You pick a secret number (s). You won't reveal it. Your secret is: ${zkStep>=1?'<strong style="color:var(--lime)">'+zkSecret+'</strong> (locked in)':'<strong style="color:var(--gray)">hidden until step begins</strong>'}.`},
+    {num:2,done:zkStep>1,title:'Commit',desc:`You pick a random blinding factor r = ${zkStep>=2?'<strong style="color:var(--lime)">'+zkR+'</strong>':'?'}. You compute <strong>commitment C = r + s (mod 97) = ${zkStep>=2?'<strong style="color:var(--amber)">'+(zkR+zkSecret)%97+'</strong>':'?'}</strong>. You send C to the verifier without revealing s or r.`},
+    {num:3,done:zkStep>2,title:'Verifier Challenges',desc:`The verifier sends a random challenge e = ${zkStep>=3?'<strong style="color:var(--blue)">'+zkChallenge+'</strong>':'?'}. This is the source of soundness — you couldn\'t have predicted e before committing.`},
+    {num:4,done:zkStep>3,title:'Prover Responds',desc:`You compute response z = r + e×s (mod 97) = ${zkStep>=4?'<strong style="color:var(--lime)">'+(zkR+zkChallenge*zkSecret)%97+'</strong>':'?'}. You send z to the verifier.`},
+    {num:5,done:zkStep>4,title:'Verifier Checks',desc:zkStep>=5?`Verifier checks: z = ${(zkR+zkChallenge*zkSecret)%97}. Expected: r + e×s = C + e×(z-r×e⁻¹). Verification: <strong style="color:var(--lime)">✓ PROOF VALID</strong> — you proved knowledge of s without revealing it!`:'Verifier validates your response against the commitment. No information about s is revealed.'},
+  ];
+  document.getElementById('zk-area').innerHTML=steps.map(s=>`
+    <div class="zk-step">
+      <div class="zk-num ${s.done?'done':''}">${s.done?'✓':s.num}</div>
+      <div class="zk-info">
+        <h4>${s.title}</h4>
+        <p>${s.desc}</p>
+      </div>
+    </div>
+  `).join('');
+  const btn=document.getElementById('zk-btn');
+  if(zkStep>=5){btn.textContent='✓ Protocol Complete';btn.disabled=true;}
+  else btn.textContent=`Step ${zkStep+1}: ${['Begin Protocol →','Commit →','Await Challenge →','Respond →','Verify →'][zkStep]}`;
+}
+
+function zkNext(){
+  const fb=document.getElementById('fb-zk');
+  fb.className='game-feedback';
+  zkStep++;
+  if(zkStep===2) zkR=Math.floor(Math.random()*90)+5;
+  if(zkStep===3) zkChallenge=Math.floor(Math.random()*9)+1;
+  if(zkStep===5){
+    fb.textContent=`✓ Zero-Knowledge Proof complete! You convinced the verifier you know secret=${zkSecret} without ever revealing it. The verifier only saw C, e, and z.`;
+    fb.className='game-feedback ok';
+  }
+  renderZK();
+}
+
+// ══ GAME 7: NFT ══
+const NFT_EMOJIS=['🦊','🐻','🌈','🦄','🐉','🔥','💎','⚡'];
+let nftCards=[],nftFlipped=[],nftMatchedCount=0,nftMoveCount=0,nftSec=0,nftInterval=null,nftLocked=false;
+
+function initNFT(){
+  clearInterval(nftInterval);
+  nftSec=0;nftMoveCount=0;nftMatchedCount=0;nftFlipped=[];nftLocked=false;
+  document.getElementById('n-moves').textContent='0';
+  document.getElementById('n-matched').textContent='0/8';
+  document.getElementById('n-time').textContent='0s';
+  const fb=document.getElementById('fb-nft');
+  if(fb) fb.className='game-feedback';
+  nftCards=[...NFT_EMOJIS,...NFT_EMOJIS].sort(()=>Math.random()-.5).map((e,i)=>({id:i,emoji:e,matched:false}));
+  renderNFT();
+  nftInterval=setInterval(()=>{nftSec++;document.getElementById('n-time').textContent=nftSec+'s';},1000);
+}
+
+function renderNFT(){
+  document.getElementById('nft-board').innerHTML=nftCards.map(c=>`
+    <div class="nft-cell ${c.matched?'matched':'hidden'}" id="nc-${c.id}" onclick="flipNFT(${c.id})">
+      <span class="nft-emoji">${c.emoji}</span>
+    </div>
+  `).join('');
+}
+
+function flipNFT(id){
+  if(nftLocked) return;
+  const c=nftCards[id];
+  if(c.matched||nftFlipped.find(x=>x.id===id)) return;
+  document.getElementById('nc-'+id).classList.replace('hidden','flipped');
+  document.getElementById('nc-'+id).querySelector('.nft-emoji').style.display='block';
+  nftFlipped.push(c);
+  if(nftFlipped.length===2){
+    nftMoveCount++;
+    document.getElementById('n-moves').textContent=nftMoveCount;
+    nftLocked=true;
+    if(nftFlipped[0].emoji===nftFlipped[1].emoji){
+      nftFlipped.forEach(x=>{x.matched=true;document.getElementById('nc-'+x.id).className='nft-cell matched';});
+      nftMatchedCount++;
+      document.getElementById('n-matched').textContent=`${nftMatchedCount}/8`;
+      nftFlipped=[];nftLocked=false;
+      if(nftMatchedCount===8){
+        clearInterval(nftInterval);
+        const fb=document.getElementById('fb-nft');
+        fb.textContent=`✓ All pairs matched! ${nftMoveCount} moves in ${nftSec}s. Each emoji pair = a unique NFT collection. Token IDs are immutable on-chain even if metadata is lost.`;
+        fb.className='game-feedback ok';
+      }
+    } else {
+      setTimeout(()=>{
+        nftFlipped.forEach(x=>{
+          const el=document.getElementById('nc-'+x.id);
+          el.classList.replace('flipped','hidden');
+          el.querySelector('.nft-emoji').style.display='none';
+        });
+        nftFlipped=[];nftLocked=false;
+      },900);
+    }
+  }
+}
+
+// ══ GAME 8: MEV ══
+function initMEV(){
+  document.getElementById('mev-body').innerHTML=`
+    <p style="color:var(--gray2);font-size:.87rem;line-height:1.7;margin-bottom:20px;font-weight:300;">
+      You are a block builder. The mempool has pending transactions. Select up to 5 to include in your block. Maximize your profit — but watch for ethical trade-offs.
+    </p>
+    <div id="mempool-list"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--border);margin-top:12px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--gray2);">Selected profit: <span id="mev-profit" style="color:var(--lime);">$0</span></div>
+      <button class="g-btn g-btn-lime" onclick="buildMEVBlock()">Build Block</button>
+    </div>
+    <div class="game-feedback" id="fb-mev"></div>
+    <div class="game-info-box"><strong>💡 Concept:</strong> MEV (Maximal Extractable Value) is the profit from transaction ordering. Front-running sandwich attacks extract value from users. Flashbots and MEV-Boost attempt to democratize this, but it remains a fundamental tension in public mempools.</div>
+  `;
+
+  const txs=[
+    {id:1,label:'Normal swap: Alice → 2 ETH for USDC',gas:'12 gwei',mev:0,value:24,tag:'NORMAL',risk:'none'},
+    {id:2,label:'Large swap: Bob → 50 ETH for USDC (+2% slippage)',gas:'18 gwei',mev:320,value:600,tag:'SANDWICH TARGET',risk:'high'},
+    {id:3,label:'Arbitrage: ETH price 0.3% cheaper on Uniswap vs Sushi',gas:'25 gwei',mev:180,value:180,tag:'ARB',risk:'low'},
+    {id:4,label:'NFT mint: rare #001 still available for 0.1 ETH',gas:'30 gwei',mev:400,value:400,tag:'SNIPE',risk:'med'},
+    {id:5,label:'Liquidation: undercollateralized position available',gas:'20 gwei',mev:220,value:220,tag:'LIQUIDATION',risk:'low'},
+    {id:6,label:'Contract deploy: new DeFi protocol launch',gas:'8 gwei',mev:0,value:8,tag:'DEPLOY',risk:'none'},
+    {id:7,label:'Tornado Cash withdrawal (flagged address)',gas:'15 gwei',mev:0,value:15,tag:'FLAGGED',risk:'censor'},
+  ];
+
+  let selected=new Set();
+  function renderMEV(){
+    document.getElementById('mempool-list').innerHTML=txs.map(tx=>{
+      const sel=selected.has(tx.id);
+      const colors={none:'var(--gray)',low:'var(--lime)',med:'var(--amber)',high:'var(--red)',censor:'var(--purple)'};
+      return `
+        <div onclick="toggleMEV(${tx.id})" style="
+          display:flex;align-items:center;justify-content:space-between;
+          padding:12px 16px;border-radius:8px;margin-bottom:6px;cursor:none;
+          background:${sel?'rgba(200,255,0,0.06)':'var(--ink)'};
+          border:1px solid ${sel?'rgba(200,255,0,0.3)':'var(--border2)'};
+          transition:.15s;
+        ">
+          <div style="flex:1;">
+            <div style="font-size:.83rem;font-weight:500;margin-bottom:2px;">${tx.label}</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--gray);">
+              Gas: ${tx.gas} &nbsp;|&nbsp; 
+              <span style="color:${colors[tx.risk]};">[${tx.tag}]</span>
+              ${tx.mev>0?`&nbsp;|&nbsp; <span style="color:var(--lime);">+$${tx.mev} MEV</span>`:''}
+            </div>
+          </div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:${sel?'var(--lime)':'var(--gray)'};">
+            ${sel?'✓ SELECTED':'+ include'}
+          </div>
+        </div>`;
+    }).join('');
+    const profit=txs.filter(t=>selected.has(t.id)).reduce((a,t)=>a+t.mev+t.value,0);
+    document.getElementById('mev-profit').textContent='$'+profit;
+  }
+
+  window.toggleMEV=function(id){
+    if(selected.has(id)){selected.delete(id);}
+    else if(selected.size<5){selected.add(id);}
+    renderMEV();
+  };
+
+  window.buildMEVBlock=function(){
+    const fb=document.getElementById('fb-mev');
+    const included=txs.filter(t=>selected.has(t.id));
+    const profit=included.reduce((a,t)=>a+t.mev+t.value,0);
+    const hasCensor=included.some(t=>t.risk==='censor');
+    const hasSandwich=included.some(t=>t.tag==='SANDWICH TARGET');
+    let msg=`Block built with ${included.length} txs. Total value extracted: $${profit}. `;
+    if(hasCensor) msg+=' ⚠ You excluded a flagged address — this is transaction censorship, a major decentralization concern. ';
+    if(hasSandwich) msg+=' ⚡ Sandwich attack included — you profited by front/back-running Bob\'s trade, increasing his slippage.';
+    if(profit>1000) msg+=' 🏆 High-value block — this is why MEV bots earn millions per day.';
+    fb.textContent=msg;
+    fb.className='game-feedback ok';
+  };
+
+  renderMEV();
+}
+
+// ══ GAME 9: CONSENSUS ══
+function initConsensus(){
+  document.getElementById('consensus-body').innerHTML=`
+    <p style="color:var(--gray2);font-size:.87rem;line-height:1.7;margin-bottom:20px;font-weight:300;">
+      You are one of 10 validators. Two competing blocks have been proposed. Vote honestly — or attempt to double-vote. Watch what happens.
+    </p>
+    <div id="cons-state"></div>
+    <div class="game-feedback" id="fb-cons"></div>
+    <div class="game-info-box"><strong>💡 Concept:</strong> In Ethereum PoS, validators vote for the chain head each slot. Casper FFG adds checkpoints for finality. Equivocation (signing two conflicting blocks) triggers slashing — burning a portion of your stake as penalty.</div>
+  `;
+
+  let voted=null,round=1,stake=32,slashed=false;
+  const validators=['You','Alice','Bob','Carol','Dave','Eve','Frank','Grace','Heidi','Ivan'];
+
+  function renderCons(){
+    const blockA={id:'0xAB3F',txs:142,proposer:'Alice'};
+    const blockB={id:'0xCC91',txs:138,proposer:'Bob'};
+    const othersA=validators.slice(1,7);
+    const othersB=validators.slice(7,10);
+    document.getElementById('cons-state').innerHTML=`
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+        <div style="background:var(--ink);border:1px solid ${voted==='A'?'var(--lime)':'var(--border2)'};border-radius:10px;padding:16px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--lime);margin-bottom:6px;">BLOCK A</div>
+          <div style="font-size:.95rem;font-weight:600;margin-bottom:4px;">${blockA.id}</div>
+          <div style="font-size:.8rem;color:var(--gray2);">${blockA.txs} txs — proposed by ${blockA.proposer}</div>
+          <div style="margin-top:10px;font-size:.7rem;color:var(--gray);">Votes: ${othersA.join(', ')}${voted==='A'?', <strong style="color:var(--lime)">You</strong>':''}</div>
+          ${!voted?`<button class="g-btn g-btn-lime" onclick="castVote('A')" style="width:100%;margin-top:12px;padding:10px;">Vote for A</button>`:''}
+        </div>
+        <div style="background:var(--ink);border:1px solid ${voted==='B'?'var(--amber)':'var(--border2)'};border-radius:10px;padding:16px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--amber);margin-bottom:6px;">BLOCK B</div>
+          <div style="font-size:.95rem;font-weight:600;margin-bottom:4px;">${blockB.id}</div>
+          <div style="font-size:.8rem;color:var(--gray2);">${blockB.txs} txs — proposed by ${blockB.proposer}</div>
+          <div style="margin-top:10px;font-size:.7rem;color:var(--gray);">Votes: ${othersB.join(', ')}${voted==='B'?', <strong style="color:var(--amber)">You</strong>':''}</div>
+          ${!voted?`<button class="g-btn" onclick="castVote('B')" style="background:var(--amber);color:#000;width:100%;margin-top:12px;padding:10px;border-radius:100px;font-weight:600;font-size:.85px;cursor:none;border:none;">Vote for B</button>`:''}
+        </div>
+      </div>
+      <div style="padding:12px 16px;background:var(--ink);border:1px solid var(--border);border-radius:8px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;">
+        <div style="color:var(--gray);margin-bottom:4px;">YOUR VALIDATOR STATUS</div>
+        <div>Stake: <span style="color:${slashed?'var(--red)':'var(--lime)'};">${stake} ETH ${slashed?'(SLASHED — 1 ETH burned)':''}</span></div>
+        <div style="margin-top:4px;">Round: ${round}/3 &nbsp;|&nbsp; Status: ${voted?'<span style="color:var(--lime)">VOTED</span>':'<span style="color:var(--amber)">AWAITING VOTE</span>'}</div>
+      </div>
+      ${voted?`
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+          <button class="g-btn g-btn-ghost" onclick="equivocate()" style="flex:1;">${slashed?'Already Slashed':'⚡ Double Vote (Equivocate)'}</button>
+          <button class="g-btn g-btn-lime" onclick="nextRound()" style="flex:1;">Next Slot →</button>
+        </div>`:''}
+    `;
+  }
+
+  window.castVote=function(v){
+    voted=v;
+    const fb=document.getElementById('fb-cons');
+    fb.textContent=`✓ Voted for Block ${v} (${v==='A'?blockA:blockB}). Your vote joins ${v==='A'?othersA.length:othersB.length+1} others. The network will finalize the block with 2/3 supermajority.`;
+    fb.className='game-feedback ok';
+    const blockA={id:'0xAB3F'},blockB={id:'0xCC91'};
+    renderCons();
+  };
+
+  window.equivocate=function(){
+    if(slashed) return;
+    slashed=true; stake=31;
+    const fb=document.getElementById('fb-cons');
+    fb.textContent='⚠ SLASHED! You signed two conflicting blocks — this is equivocation. The slashing condition was triggered: 1 ETH burned and you\'re temporarily ejected. This is how PoS punishes malicious validators.';
+    fb.className='game-feedback err';
+    renderCons();
+  };
+
+  window.nextRound=function(){
+    round=Math.min(round+1,3);voted=null;
+    if(round===3){
+      const fb=document.getElementById('fb-cons');
+      fb.textContent=`✓ Epoch complete. After 3 rounds of voting, Block A achieved supermajority and is now FINALIZED. Finalized blocks cannot be reverted without burning >1/3 of all staked ETH — economically infeasible.`;
+      fb.className='game-feedback ok';
+    }
+    renderCons();
+  };
+
+  renderCons();
+}
+</script>
+</body>
+</html>
